@@ -16,13 +16,7 @@
   <img alt="Status: personal project" src="https://img.shields.io/badge/status-personal%20project-lightgrey">
 </p>
 
-<table align="center">
-  <tr>
-    <td align="center" valign="top"><img src="docs/images/step-1-type.png" width="270" alt="A French sentence with mistakes typed in a messaging app, with the keyboard toolbar below it"><br><sub><b>1.</b> Write as you always do</sub></td>
-    <td align="center" valign="top"><img src="docs/images/step-2-improve.png" width="270" alt="The Améliorer panel: removed words in red, added words in green, and a reason with a checkbox for every change, rephrasings included"><br><sub><b>2.</b> Tap <i>Améliorer</i>: fixes and rephrasing, every change with its reason</sub></td>
-    <td align="center" valign="top"><img src="docs/images/step-3-inserted.png" width="270" alt="The improved sentence inserted in the message field, with an Improved, Undo strip above the toolbar"><br><sub><b>3.</b> Insert it, or undo</sub></td>
-  </tr>
-</table>
+**[Watch the 30-second Atabold Keyboard demo (MP4)](docs/media/atabold-keyboard-demo.mp4)**
 
 > [!TIP]
 > **Install it with an AI agent.** Open your coding agent (Claude Code, Codex, Gemini CLI, Cursor, ...) and paste this:
@@ -69,7 +63,7 @@ You write normally, with FUTO Keyboard's swipe, autocorrect and offline dictatio
 | Action | What it does |
 |---|---|
 | **Corriger** | Fixes the mistakes and shows every change with the rule behind it. A word in another language inside a French sentence is translated. |
-| **Améliorer** | Does the same, and also rephrases the text so it sounds natural, without leaving a grammar error behind. This is the one in the pictures above. |
+| **Améliorer** | Does the same, and also rephrases the text so it sounds natural, without leaving a grammar error behind. You can see it in the demo above. |
 | **Traduire** | Translates the text into French, English, German, Spanish or Italian. |
 | **Format** | Adds punctuation and capitals to dictated text, and can do it automatically after dictation (off by default). |
 | **Warm up** | Wakes your backend, so the next correction is fast. |
