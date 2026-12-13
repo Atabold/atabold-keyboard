@@ -16,7 +16,7 @@
   <img alt="Status: personal project" src="https://img.shields.io/badge/status-personal%20project-lightgrey">
 </p>
 
-https://github.com/user-attachments/assets/c0dd4f0b-ad8c-4412-93ef-5d1060306aeb
+[![Watch the 30-second Atabold Keyboard demo](docs/media/atabold-keyboard-demo-thumbnail.jpg)](docs/media/atabold-keyboard-demo.mp4)
 
 > [!TIP]
 > **Install it with an AI agent.** Open your coding agent (Claude Code, Codex, Gemini CLI, Cursor, ...) and paste this:
