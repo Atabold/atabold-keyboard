@@ -4,6 +4,16 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
+- **App.** Pinned, non-sensitive clipboard text survives a restart. Unpinning or deleting it removes the saved copy.
+- **App.** Sensitive paste suggestions expire 60 seconds after copying, even if the field stays open. Verification labels let the keyboard recognise codes copied as part of a message.
+- **App.** Allow WeChat, LINE, KakaoTalk, Zalo, Facebook Lite, YouTube, Twitch, Weibo and RedNote in eligible text fields.
+- **App.** Local dictation no longer announces the built-in microphone after using a Bluetooth microphone.
+- **App.** Maintenance fixes cover dictionary import, native allocation and layout checks, protobuf handling and update checks.
+
+Build and sign the [Android v0.1.1 source](https://github.com/Atabold/atabold-keyboard-android/tree/v0.1.1) using the [install guide](docs/guides/getting-started.md#6-build-the-app).
+
 ## [0.1.0] - 2026-10-11
 
 The first public release. It was built and verified on one phone.

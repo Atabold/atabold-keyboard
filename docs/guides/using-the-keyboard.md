@@ -95,7 +95,9 @@ Offline, FUTO's. With *Format dictation automatically* on (off by default), the 
 
 ## The clipboard
 
-The clipboard history lives in memory only and disappears when the keyboard process ends. Images and screenshots are ignored. Anything that looks like a one-time code or a secret, or that you copied in a password field or from a blocked app, is shown as `••••••`, pasted with one tap, and **removed after 60 seconds** (the system clipboard is cleared too when it still holds it). The 60 seconds count while the phone is awake.
+Pin a non-sensitive text in the clipboard panel to keep it after closing the keyboard or restarting the phone. Unpinning or deleting it removes the saved copy. Unpinned history disappears when the keyboard process ends. Images and screenshots are ignored.
+
+Sensitive text, including recognised codes and secrets and text copied in a blocked context, appears masked. A 6–8 digit verification code is also masked when copied with a recognised label, such as `Il tuo codice di verifica è 482931`. The quick suggestion expires **60 seconds after the copy**, even if the same field stays open. On Android 8 and later the keyboard saves only the copy time so it can recognise an expired system clip when Android next allows access. A newer copy is left alone.
 
 ## Errors you may see
 

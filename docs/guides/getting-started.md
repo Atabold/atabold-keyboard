@@ -121,7 +121,7 @@ You sign the APK yourself, and the app checks at start-up that it was signed wit
 ```sh
 # once, from the root of this repository
 git lfs install
-git clone --recursive https://github.com/Atabold/atabold-keyboard-android.git android
+git clone --branch v0.1.1 --recursive https://github.com/Atabold/atabold-keyboard-android.git android
 cd android
 ```
 
@@ -139,7 +139,7 @@ translateTo=fr
 The two language lines only set the first-run defaults of *Language of the explanations* and *Translate into*: you can change both later in the settings, without rebuilding. The file is git-ignored. Keep it that way: it holds your address. Then, with JDK 17 first on the path (`JAVA_HOME`) and the SDK location in `ANDROID_HOME`:
 
 ```sh
-export VERSION_CODE=1 VERSION_NAME=0.1.0     # PowerShell: $env:VERSION_CODE = 1
+export VERSION_CODE=1 VERSION_NAME=0.1.1     # PowerShell: $env:VERSION_CODE = 1
 ./gradlew assembleStableRelease              # Windows: .\gradlew.bat assembleStableRelease
 ```
 
