@@ -220,9 +220,9 @@ To cover "any other authenticator" there is also a **heuristic rule on the packa
 
 If something sensitive (section 5.5) is pasted from the clipboard into the current field, the online functions stay off in that field until the user moves to another field or empties it.
 
-### R4: Text is never saved
+### R4: Local text storage
 
-No typed, sent, received or copied text is written to disk, to logs or to crash reports, in any app. Only exception: FUTO's learning dictionary, and only in R1 apps.
+Text stays out of logs, crash reports and backups. Two kinds of text can persist on the phone. FUTO's dictionary learns words in R1 apps, and the clipboard saves non-sensitive text explicitly pinned by the user (section 5.5).
 - `android:allowBackup="false"` and data-extraction rules that exclude everything.
 - No `Log.*` with user content; in the release build the logs are removed with R8 (`-assumenosideeffects`).
 - Verify that FUTO's BugViewer / crash reports do not include text.
@@ -298,22 +298,19 @@ Translates the text to process (5.1, point 1) into the language chosen in the se
 - **"Also correct grammar":** option, off by default.
 - Transcription errors are corrected **only** when the context leaves no doubt. Content is never added.
 
-### 5.5 Clipboard (as on Gboard, but in memory only)
+### 5.5 Clipboard history and pins
 
 *Implemented in M2. Differences from this section, with the reason, in `docs/architecture/android-fork.md` ("Deviations from the spec"): the mask does not show the source app (Android does not tell it to the keyboard) and the duration stays FUTO's slider in hours.*
 
 - As the default keyboard, the keyboard can read the clipboard (`ClipboardManager` + `OnPrimaryClipChangedListener`).
-- In all apps the clipboard stays **in memory only (RAM)**:
-  - it is never written to disk, to logs, or sent;
-  - it is never used for learning or suggestions;
-  - it disappears when the keyboard process ends.
-
-  **Verify FUTO's clipboard history** (`uix/actions/clipboard/`) and change it if today it saves to disk.
+- Clipboard history stays in RAM and disappears when the keyboard process ends. The user can explicitly pin a non-sensitive text to save it on the phone across restarts. Unpinning or deleting it removes the saved copy. Sensitive items are ineligible for persistent storage.
+- Clipboard history is excluded from backups and logs and is never sent or used for learning.
+- On Android 8 and later the keyboard can persist the original system copy timestamp of the current sensitive clip to resume expiry after process termination. This marker contains no text or fingerprint. System cleanup requires access to the same copy.
 - A "chip" in the suggestions bar shows the last copied item; the full history is in the clipboard panel.
 - **An item is sensitive** if at least one of these conditions holds:
   - it has the `ClipDescription.EXTRA_IS_SENSITIVE` flag (API 33+);
   - it was copied in a context blocked by R2;
-  - the heuristic recognises it as an OTP code (6–8 digits) or as a secret (random string of at least 12 characters, without spaces).
+  - the heuristic recognises it as an OTP code (6–8 digits on its own or after a recognised verification label) or as a secret (random string of at least 12 characters, without spaces).
 - **A sensitive item:**
   - appears masked (`••••••` + the name of the source app) and is pasted with a tap;
   - **expires after 60 s** (fixed value) and is deleted from the keyboard's memory; if the API allows it, at expiry the system clipboard is also cleared (when possible);
@@ -398,7 +395,7 @@ A "Correction and privacy" screen in the fork's settings, made in Compose like t
 | Voice | Automatic formatting | on / off | off |
 | | Style → server | minimal / clean | clean |
 | | Also correct grammar → server | on / off | off |
-| Clipboard | Duration of the history (normal items) | FUTO's slider in hours (1–336); in any case RAM only | 1 h |
+| Clipboard | Duration of unpinned, non-sensitive history | FUTO's slider in hours (1–336), in RAM | 1 h |
 | | Duration of sensitive items | **fixed, 60 s** (read-only) | — |
 | Security | Integrity state | read-only: APK signature, hardware key, registration | — |
 

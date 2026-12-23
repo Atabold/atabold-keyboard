@@ -22,7 +22,7 @@
 > **Install it with an AI agent.** Open your coding agent (Claude Code, Codex, Gemini CLI, Cursor, ...) and paste this:
 >
 > ```text
-> Clone https://github.com/Atabold/atabold-keyboard at tag v0.1.0 and follow INSTALL_WITH_AI.md.
+> Clone https://github.com/Atabold/atabold-keyboard at tag v0.1.1 and follow INSTALL_WITH_AI.md.
 > Ask me before any command that changes my machine, my accounts or my phone.
 > I will type every secret myself and never paste one into this chat.
 > ```
@@ -50,7 +50,7 @@ This project exists because I wanted help with my French without handing my mess
 1. **Typing, swipe, autocorrect and speech-to-text stay on the phone.** The keyboard engine and the speech-to-text models are FUTO's and run offline: your keystrokes and your voice never leave the device.
 2. **Text is sent only when you tap an action**, and only to the backend you host. The one exception is the automatic formatting of dictation, which is off by default.
 3. **Online features work only in a fixed list of apps**, never in password or code fields, and a sensitive-data check runs on the phone before anything is sent.
-4. **Your text is not kept.** No backups, no logs in release builds, a clipboard history that lives in memory, sensitive items erased after 60 seconds. The only exception is FUTO's learning dictionary, which works only in the allowed apps.
+4. **Clipboard and learning stay on your phone.** Only explicitly pinned, non-sensitive clipboard text survives a restart. Sensitive items expire after 60 seconds. Backups and release logs are disabled, and FUTO learns words only in allowed apps.
 5. **There is no central server.** Your function is yours and I never see your text. The LLM provider you choose does see it, so opt out of training there.
 
 > [!IMPORTANT]

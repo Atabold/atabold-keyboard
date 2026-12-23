@@ -62,7 +62,7 @@ From `backend/`: `npm ci`, `npm test` (40 tests must pass), `npm run package`. T
 
 The person creates the keystore with `keytool` and chooses its password; you never see it. You read the certificate fingerprint with `keytool -list -v` (it asks for the password, so the person types it, or runs the command and pastes only the `SHA256:` line).
 
-You clone the Android repository into `android/` (`git lfs install` first, then `git clone --recursive`) and create `android/kbfr.properties` from the example, with the backend address, the fingerprint and the two language choices from phase 0.
+You clone the Android repository into `android/` (`git lfs install` first, then `git clone --branch v0.1.1 --recursive`) and create `android/kbfr.properties` from the example, with the backend address, the fingerprint and the two language choices from phase 0.
 
 *Check:* `git -C android status --short` must **not** list `kbfr.properties`. If it does, stop: the file is not ignored.
 

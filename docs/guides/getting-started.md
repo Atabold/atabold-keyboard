@@ -121,7 +121,7 @@ You sign the APK yourself, and the app checks at start-up that it was signed wit
 ```sh
 # once, from the root of this repository
 git lfs install
-git clone --recursive https://github.com/Atabold/atabold-keyboard-android.git android
+git clone --branch v0.1.1 --recursive https://github.com/Atabold/atabold-keyboard-android.git android
 cd android
 ```
 
