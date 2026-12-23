@@ -139,7 +139,7 @@ translateTo=fr
 The two language lines only set the first-run defaults of *Language of the explanations* and *Translate into*: you can change both later in the settings, without rebuilding. The file is git-ignored. Keep it that way: it holds your address. Then, with JDK 17 first on the path (`JAVA_HOME`) and the SDK location in `ANDROID_HOME`:
 
 ```sh
-export VERSION_CODE=1 VERSION_NAME=0.1.0     # PowerShell: $env:VERSION_CODE = 1
+export VERSION_CODE=1 VERSION_NAME=0.1.1     # PowerShell: $env:VERSION_CODE = 1
 ./gradlew assembleStableRelease              # Windows: .\gradlew.bat assembleStableRelease
 ```
 
